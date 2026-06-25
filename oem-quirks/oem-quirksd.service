@@ -1,0 +1,16 @@
+[Unit]
+Description=OEM Hardware Quirks Daemon
+Documentation=https://github.com/vasu643/linux-hardware-compat
+After=network-online.target hwdetectd.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oem-quirksd
+RemainAfterExit=yes
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=oem-quirksd
+
+[Install]
+WantedBy=multi-user.target

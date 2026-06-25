@@ -1,0 +1,17 @@
+[Unit]
+Description=Hardware Detection Daemon
+Documentation=https://github.com/vasu643/linux-hardware-compat
+After=network.target
+Before=driver-policy-apply.service
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/hwdetectd
+Restart=on-failure
+RestartSec=5s
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=hwdetectd
+
+[Install]
+WantedBy=multi-user.target

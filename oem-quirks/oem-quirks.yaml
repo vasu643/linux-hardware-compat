@@ -1,0 +1,121 @@
+# OEM Firmware & Vendor-Specific Quirks Configuration
+# These quirks apply system-specific fixes and optimizations
+
+- id: "thinkpad-x1"
+  name: "ThinkPad X1 Series"
+  description: "ThinkPad X1 battery and thermal management"
+  system_manufacturer: "LENOVO"
+  system_product_name: "ThinkPad X1"
+  enabled: true
+  actions:
+    - set_battery_threshold:
+        start_percentage: 20
+        stop_percentage: 80
+    - thermal_management:
+        governor: "powersave"
+        scaling_min_freq: "1400000"  # 1.4 GHz
+        scaling_max_freq: "3500000"  # 3.5 GHz
+    - enable_fn_keys:
+        module: "thinkpad_acpi"
+
+- id: "thinkpad-generic"
+  name: "ThinkPad Generic"
+  description: "Generic ThinkPad battery and audio quirks"
+  system_manufacturer: "LENOVO"
+  enabled: true
+  actions:
+    - set_battery_threshold:
+        start_percentage: 20
+        stop_percentage: 80
+    - enable_fn_keys:
+        module: "thinkpad_acpi"
+    - apply_audio_profile:
+        profile_name: "ThinkPad-Speaker"
+
+- id: "asus-vivobook"
+  name: "ASUS VivoBook Series"
+  description: "ASUS VivoBook battery and fan control"
+  system_manufacturer: "ASUSTeK COMPUTER INC"
+  system_product_name: "VivoBook"
+  enabled: true
+  actions:
+    - set_battery_threshold:
+        start_percentage: 20
+        stop_percentage: 80
+    - enable_fn_keys:
+        module: "asus_wmi"
+    - thermal_management:
+        governor: "powersave"
+        scaling_max_freq: "3200000"  # 3.2 GHz
+    - fix_touchpad:
+        driver: "libinput"
+
+- id: "dell-xps"
+  name: "Dell XPS Series"
+  description: "Dell XPS thermal and audio management"
+  system_manufacturer: "Dell Inc"
+  system_product_name: "XPS"
+  enabled: true
+  actions:
+    - thermal_management:
+        governor: "schedutil"
+        scaling_min_freq: "1200000"  # 1.2 GHz
+        scaling_max_freq: "3800000"  # 3.8 GHz
+    - apply_audio_profile:
+        profile_name: "Dell-ALC-Speaker"
+    - disable_pcie_aspm
+
+- id: "hp-pavilion"
+  name: "HP Pavilion Series"
+  description: "HP Pavilion audio and thermal quirks"
+  system_manufacturer: "HP"
+  system_product_name: "Pavilion"
+  enabled: true
+  actions:
+    - apply_audio_profile:
+        profile_name: "HP-Realtek-Speaker"
+    - thermal_management:
+        governor: "powersave"
+    - fix_touchpad:
+        driver: "libinput"
+
+- id: "msi-generic"
+  name: "MSI Generic"
+  description: "Generic MSI system quirks"
+  system_manufacturer: "Micro-Star International"
+  enabled: true
+  actions:
+    - thermal_management:
+        governor: "ondemand"
+    - disable_pcie_aspm
+
+- id: "razer-blade"
+  name: "Razer Blade Series"
+  description: "Razer Blade gaming laptop quirks"
+  system_manufacturer: "Razer"
+  system_product_name: "Blade"
+  enabled: true
+  actions:
+    - thermal_management:
+        governor: "performance"
+        scaling_max_freq: "4200000"  # 4.2 GHz
+    - disable_pcie_aspm
+    - apply_acpi_quirk:
+        params:
+          ec_read_validation: "1"
+          disable_gpe: "1"
+
+- id: "framework-12"
+  name: "Framework Laptop 12"
+  description: "Framework Laptop 12-inch quirks"
+  system_manufacturer: "Framework"
+  system_product_name: "Framework Laptop 12"
+  enabled: true
+  actions:
+    - set_battery_threshold:
+        start_percentage: 20
+        stop_percentage: 80
+    - thermal_management:
+        governor: "powersave"
+    - fix_touchpad:
+        driver: "libinput"

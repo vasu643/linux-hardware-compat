@@ -1,0 +1,133 @@
+# Hardware Compatibility Driver Policy Rulesets
+# These rules match detected hardware and execute installation/configuration actions
+
+- name: "NVIDIA GPU Support"
+  description: "Automatic NVIDIA proprietary driver installation"
+  version: "1.0.0"
+  rules:
+    - id: "nvidia-rtx-series"
+      name: "NVIDIA RTX Series GPUs"
+      description: "Install nvidia-driver for RTX GPUs"
+      priority: 100
+      enabled: true
+      matchers:
+        vendor_id: "10de"
+        class: "0300"
+      actions:
+        - '{"install_package": {"packages": ["nvidia-driver-latest-dkms", "nvidia-utils", "lib32-nvidia-utils"]}}'
+        - '{"secure_boot_mok_enroll": {}}'
+        - '{"add_kernel_arg": {"args": ["nvidia.NVreg_PreserveVideoMemoryAllocations=1"]}}'
+
+    - id: "nvidia-legacy"
+      name: "NVIDIA Legacy GPUs (Kepler)"
+      description: "Install nvidia-driver-390xx for older NVIDIA GPUs"
+      priority: 90
+      enabled: true
+      matchers:
+        vendor_id: "10de"
+        device_id: "1180"
+      actions:
+        - '{"install_package": {"packages": ["nvidia-driver-390xx", "nvidia-utils"]}}'
+        - '{"secure_boot_mok_enroll": {}}'
+
+- name: "Intel GPU Support"
+  description: "Intel integrated and discrete GPU configuration"
+  version: "1.0.0"
+  rules:
+    - id: "intel-arc"
+      name: "Intel Arc Discrete GPU"
+      description: "Install intel-media-driver for Arc GPUs"
+      priority: 95
+      enabled: true
+      matchers:
+        vendor_id: "8086"
+        device_name: "Arc"
+      actions:
+        - '{"install_package": {"packages": ["intel-media-driver", "libva-intel-driver"]}}'
+        - '{"load_module": {"modules": ["xe"]}}'
+
+    - id: "intel-igpu"
+      name: "Intel Integrated GPU"
+      description: "Install Intel drivers for integrated GPUs"
+      priority: 50
+      enabled: true
+      matchers:
+        vendor_id: "8086"
+        class: "0300"
+      actions:
+        - '{"install_package": {"packages": ["libva-intel-driver", "intel-media-driver"]}}'
+
+- name: "AMD GPU Support"
+  description: "AMD AMDGPU and Radeon driver support"
+  version: "1.0.0"
+  rules:
+    - id: "amd-rdna"
+      name: "AMD RDNA GPUs (RX 5000+)"
+      description: "Install amdgpu drivers"
+      priority: 95
+      enabled: true
+      matchers:
+        vendor_id: "1022"
+        class: "0300"
+      actions:
+        - '{"install_package": {"packages": ["amdgpu-dkms", "libva-mesa-driver"]}}'
+        - '{"load_module": {"modules": ["amdgpu"]}}'
+
+    - id: "amd-legacy"
+      name: "AMD Legacy Radeon GPUs"
+      description: "Install radeon drivers"
+      priority: 85
+      enabled: true
+      matchers:
+        vendor_id: "1022"
+        device_name: "Radeon"
+      actions:
+        - '{"install_package": {"packages": ["xf86-video-ati"]}}'
+
+- name: "Intel WiFi Support"
+  description: "Intel wireless adapter configuration"
+  version: "1.0.0"
+  rules:
+    - id: "intel-wifi"
+      name: "Intel WiFi Adapters"
+      description: "Install linux-firmware-iwlwifi"
+      priority: 80
+      enabled: true
+      matchers:
+        vendor_id: "8086"
+        class: "0280"
+      actions:
+        - '{"install_package": {"packages": ["linux-firmware", "iwd"]}}'
+        - '{"load_module": {"modules": ["iwlwifi"]}}'
+
+- name: "Realtek Audio Support"
+  description: "Realtek audio codec configuration"
+  version: "1.0.0"
+  rules:
+    - id: "realtek-audio"
+      name: "Realtek Audio Codecs"
+      description: "Install alsa-ucm-conf for Realtek"
+      priority: 70
+      enabled: true
+      matchers:
+        vendor_id: "10ec"
+        class: "0401"
+      actions:
+        - '{"install_package": {"packages": ["alsa-ucm-conf", "sof-firmware"]}}'
+        - '{"ucm_audio_profile": {"profile": "Realtek-ALC"}}'
+
+- name: "Realtek Network Support"
+  description: "Realtek Ethernet driver support"
+  version: "1.0.0"
+  rules:
+    - id: "realtek-eth"
+      name: "Realtek Ethernet Adapters"
+      description: "Install r8169 driver"
+      priority: 60
+      enabled: true
+      matchers:
+        vendor_id: "10ec"
+        class: "0200"
+      actions:
+        - '{"install_package": {"packages": ["linux-firmware"]}}'
+        - '{"load_module": {"modules": ["r8169"]}}'

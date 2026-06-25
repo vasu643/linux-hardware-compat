@@ -1,0 +1,16 @@
+[Unit]
+Description=Driver Policy Application Service
+Documentation=https://github.com/vasu643/linux-hardware-compat
+After=hwdetectd.service
+Requires=hwdetectd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/driver-policy-apply --inventory /var/lib/hwdetect/state.json
+RemainAfterExit=yes
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=driver-policy-apply
+
+[Install]
+WantedBy=multi-user.target
