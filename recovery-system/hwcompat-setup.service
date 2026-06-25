@@ -1,0 +1,16 @@
+[Unit]
+Description=Hardware Detection and Setup
+Documentation=https://github.com/vasu643/linux-hardware-compat
+After=basic.target
+Before=systemd-fsck@.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/hwcompat-recovery check-btrfs
+RemainAfterExit=yes
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=hwcompat-setup
+
+[Install]
+WantedBy=multi-user.target
