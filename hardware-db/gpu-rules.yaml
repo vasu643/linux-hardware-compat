@@ -1,0 +1,134 @@
+# GPU Support Rules Database
+# Defines hardware detection and configuration rules for GPU stacks
+
+- id: "intel-only-stack"
+  name: "Intel GPU Only Stack"
+  gpu_type: "Intel"
+  priority: 50
+  enabled: true
+  conditions:
+    requires_secure_boot: false
+    min_vram: 128
+  actions:
+    packages:
+      - "intel-media-driver"
+      - "libva-intel-driver"
+      - "vulkan-intel"
+    kernel_modules:
+      - "i915"
+    kernel_args:
+      - "i915.enable_gvt=0"
+    wayland_enabled: true
+
+- id: "amd-rdna-stack"
+  name: "AMD RDNA GPU Stack (RX 5000+)"
+  gpu_type: "AMD"
+  priority: 60
+  enabled: true
+  conditions:
+    requires_secure_boot: false
+    min_vram: 256
+  actions:
+    packages:
+      - "amdgpu-dkms"
+      - "libva-mesa-driver"
+      - "vulkan-radeon"
+      - "llvm"
+    kernel_modules:
+      - "amdgpu"
+    kernel_args:
+      - "amdgpu.async_gfx_ring=1"
+    wayland_enabled: true
+
+- id: "nvidia-proprietary-stack"
+  name: "NVIDIA Proprietary Driver Stack"
+  gpu_type: "NVIDIA"
+  priority: 80
+  enabled: true
+  conditions:
+    requires_secure_boot: true
+    min_vram: 256
+  actions:
+    packages:
+      - "nvidia-driver-latest-dkms"
+      - "nvidia-utils"
+      - "lib32-nvidia-utils"
+    kernel_modules:
+      - "nvidia"
+      - "nvidia_modeset"
+    kernel_args:
+      - "nvidia.NVreg_PreserveVideoMemoryAllocations=1"
+      - "nvidia-drm.modeset=1"
+    wayland_enabled: false
+
+- id: "nvidia-open-kernel-stack"
+  name: "NVIDIA Open Kernel Module Stack"
+  gpu_type: "NVIDIA"
+  priority: 75
+  enabled: true
+  conditions:
+    requires_secure_boot: false
+    min_vram: 256
+  actions:
+    packages:
+      - "nvidia-open-dkms"
+      - "nvidia-utils"
+    kernel_modules:
+      - "nvidia"
+    kernel_args: []
+    wayland_enabled: true
+
+- id: "hybrid-intel-nvidia-prime"
+  name: "Hybrid Intel + NVIDIA (PRIME Offload)"
+  gpu_type: "IntelNVIDIA"
+  priority: 90
+  enabled: true
+  conditions:
+    requires_secure_boot: false
+    min_vram: 256
+  actions:
+    packages:
+      - "intel-media-driver"
+      - "nvidia-driver-latest-dkms"
+      - "nvidia-prime"
+    kernel_modules:
+      - "i915"
+      - "nvidia"
+    kernel_args:
+      - "nvidia.NVreg_PreserveVideoMemoryAllocations=1"
+    wayland_enabled: false
+
+- id: "hybrid-amd-nvidia-prime"
+  name: "Hybrid AMD + NVIDIA (PRIME Offload)"
+  gpu_type: "AMDNVIDIA"
+  priority: 85
+  enabled: true
+  conditions:
+    requires_secure_boot: false
+    min_vram: 512
+  actions:
+    packages:
+      - "amdgpu-dkms"
+      - "nvidia-driver-latest-dkms"
+      - "nvidia-prime"
+    kernel_modules:
+      - "amdgpu"
+      - "nvidia"
+    kernel_args:
+      - "amdgpu.async_gfx_ring=1"
+      - "nvidia.NVreg_PreserveVideoMemoryAllocations=1"
+    wayland_enabled: false
+
+- id: "safe-graphics-fallback"
+  name: "Safe Graphics Mode (VESA/efifb)"
+  gpu_type: "Intel"
+  priority: 10
+  enabled: true
+  conditions:
+    requires_secure_boot: false
+  actions:
+    packages: []
+    kernel_modules: []
+    kernel_args:
+      - "nomodeset"
+    wayland_enabled: false

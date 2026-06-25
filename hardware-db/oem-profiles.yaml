@@ -1,0 +1,108 @@
+# OEM Profile Database
+# Maps specific laptop/system models to hardware-specific configurations
+
+lenovo:
+  - id: "oem-lenovo-thinkpad-x1-carbon"
+    vendor: "Lenovo"
+    model: "ThinkPad X1 Carbon"
+    generation: "10-14"
+    priority: 100
+    features:
+      battery_threshold_support: true
+      fn_key_support: true
+      thermal_management: true
+      dock_support: true
+      touchpad_support: true
+      fingerprint_support: true
+      audio_quirks_available: true
+    packages:
+      - "tpacpi-bat"
+      - "thinkpad-ec-tools"
+      - "power-profiles-daemon"
+    quirks:
+      - "thinkpad-battery-threshold"
+      - "thinkpad-fn-keys"
+      - "thinkpad-audio-quirk"
+      - "thinkpad-dock-support"
+
+  - id: "oem-lenovo-yoga-9i"
+    vendor: "Lenovo"
+    model: "Yoga 9i"
+    generation: "1st-Gen"
+    priority: 85
+    features:
+      battery_threshold_support: true
+      fn_key_support: true
+      thermal_management: true
+      dock_support: false
+      touchpad_support: true
+      fingerprint_support: false
+      audio_quirks_available: true
+    packages:
+      - "power-profiles-daemon"
+    quirks:
+      - "yoga-battery-management"
+      - "yoga-thermal-quirk"
+
+dell:
+  - id: "oem-dell-xps-13"
+    vendor: "Dell Inc"
+    model: "XPS 13"
+    generation: "9310-9320"
+    priority: 95
+    features:
+      battery_threshold_support: false
+      fn_key_support: true
+      thermal_management: true
+      dock_support: true
+      touchpad_support: true
+      fingerprint_support: true
+      audio_quirks_available: true
+    packages:
+      - "dell-system-update"
+      - "dell-thunderbolt-management"
+    quirks:
+      - "dell-audio-routing"
+      - "dell-thermal-management"
+      - "dell-thunderbolt-quirk"
+
+asus:
+  - id: "oem-asus-zenbook-14"
+    vendor: "ASUSTeK COMPUTER INC"
+    model: "ZenBook 14"
+    generation: "UX425"
+    priority: 80
+    features:
+      battery_threshold_support: true
+      fn_key_support: true
+      thermal_management: true
+      dock_support: false
+      touchpad_support: true
+      fingerprint_support: true
+      audio_quirks_available: true
+    packages:
+      - "asus-keyboard-backlight"
+    quirks:
+      - "asus-battery-management"
+      - "asus-fn-keys"
+      - "asus-touchpad-quirk"
+
+framework:
+  - id: "oem-framework-laptop-13"
+    vendor: "Framework"
+    model: "Framework Laptop 13"
+    generation: "1st-Gen"
+    priority: 90
+    features:
+      battery_threshold_support: true
+      fn_key_support: false
+      thermal_management: true
+      dock_support: true
+      touchpad_support: true
+      fingerprint_support: false
+      audio_quirks_available: true
+    packages:
+      - "framework-expansion-driver"
+    quirks:
+      - "framework-battery-threshold"
+      - "framework-expansion-hotplug"

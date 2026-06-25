@@ -1,0 +1,25 @@
+# Blacklisted Firmware Database
+# Known-bad firmware versions that should be blocked
+
+- id: "blacklist-nvidia-535-broken"
+  firmware_name: "nvidia-driver-535.104.05"
+  affected_devices:
+    - "NVIDIA RTX 3090"
+    - "NVIDIA RTX 4090"
+  issue_description: "Graphics corruption and kernel panic on suspend/resume"
+  safe_version: "535.113.01"
+
+- id: "blacklist-realtek-8852be-broken"
+  firmware_name: "rtl8852be-0.0.0.3"
+  affected_devices:
+    - "Realtek RTL8852BE"
+  issue_description: "Complete system freeze during boot on some laptops"
+  safe_version: "rtl8852be-0.0.0.4"
+
+- id: "blacklist-amdgpu-6.6-regression"
+  firmware_name: "amdgpu-6.6.0-bad"
+  affected_devices:
+    - "AMD Radeon RX 6700 XT"
+    - "AMD Radeon RX 6800 XT"
+  issue_description: "30-40% performance regression in gaming workloads"
+  safe_version: "amdgpu-6.6.1"

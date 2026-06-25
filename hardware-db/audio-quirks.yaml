@@ -1,0 +1,31 @@
+# Audio Codec Quirk Database
+# Defines UCM profiles, DSP firmware, and codec-specific fixes
+
+realtek:
+  - id: "audio-realtek-alc269"
+    codec_name: "Realtek ALC269"
+    codec_id: "0269"
+    ucm_profile: "HDA-Realtek"
+    dsp_firmware: null
+    mic_array_support: false
+    speaker_amp_quirk: "external_amp_enable"
+    headset_jack_quirk: null
+
+  - id: "audio-realtek-alc888"
+    codec_name: "Realtek ALC888"
+    codec_id: "0888"
+    ucm_profile: "HDA-Realtek-Surround"
+    dsp_firmware: null
+    mic_array_support: false
+    speaker_amp_quirk: null
+    headset_jack_quirk: "jack_detection_fix"
+
+intel:
+  - id: "audio-intel-sof-tplg"
+    codec_name: "Intel SOF DSP"
+    codec_id: "8086"
+    ucm_profile: "HDA-Intel-SOF"
+    dsp_firmware: "sof-cannonlake"
+    mic_array_support: true
+    speaker_amp_quirk: null
+    headset_jack_quirk: null

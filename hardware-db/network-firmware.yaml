@@ -1,0 +1,39 @@
+# Network Device Firmware Database
+# Defines firmware packages and known issues for network adapters
+
+intel:
+  - id: "fw-intel-ax211"
+    vendor: "Intel"
+    device: "AX211 Wi-Fi"
+    firmware_package: "linux-firmware"
+    driver_module: "iwlwifi"
+    known_issues:
+      - "Occasional reconnects on suspend/resume"
+      - "Poor signal in 2.4GHz mode on some hardware"
+    workarounds:
+      - "Enable power save: echo 0 > /sys/module/iwlwifi/parameters/power_save"
+      - "Disable problematic 802.11ax: iw reg set 00"
+
+realtek:
+  - id: "fw-realtek-rtl8852be"
+    vendor: "Realtek"
+    device: "RTL8852BE Wi-Fi"
+    firmware_package: "linux-firmware-rtl8852"
+    driver_module: "rtl8852be"
+    known_issues:
+      - "Requires kernel 6.0+"
+      - "Some laptops need BIOS update for stability"
+    workarounds:
+      - "Update BIOS to latest version"
+      - "Reduce transmit power if interference detected"
+
+qualcomm:
+  - id: "fw-qualcomm-qca6390"
+    vendor: "Qualcomm"
+    device: "QCA6390 Wi-Fi + BT"
+    firmware_package: "linux-firmware-qca"
+    driver_module: "ath11k"
+    known_issues:
+      - "Bluetooth may disconnect on high-speed transfers"
+    workarounds:
+      - "Use BT 5.0 devices for better compatibility"
