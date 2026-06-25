@@ -1,0 +1,8 @@
+[workspace]
+members = [
+    "hwdetectd",
+    "driver-policy",
+    "oem-quirks",
+]
+
+resolver = "2"

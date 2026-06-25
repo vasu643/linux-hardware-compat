@@ -1,0 +1,35 @@
+# Build artifacts
+/target/
+/build/output/
+*.iso
+*.box
+*.qcow2
+
+# Rust
+Cargo.lock
+**/*.rs.bk
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Local env
+.env
+.env.local
